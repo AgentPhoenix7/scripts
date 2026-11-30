@@ -129,9 +129,10 @@ printf "\n${CYAN}${BOLD}⬇ Downloading...${RESET}\n\n"
 
 STATUS=0
 
-# Use a fixed-width playlist index so videos sort in playlist order.
+# Read the playlist first so yt-dlp can pad each index to the width of the final index.
 yt-dlp \
     --newline \
+    --no-lazy-playlist \
     --print-to-file after_move:filepath "$TMPFILE" \
     "${COOKIE_ARGS[@]}" \
     --write-subs \
@@ -143,7 +144,7 @@ yt-dlp \
     --embed-chapters \
     --merge-output-format mkv \
     -f "bv*+ba/b" \
-    -o "$OUTPUT_DIR/%(playlist_index&{0:05d} - |)s%(title)s.%(ext)s" \
+    -o "$OUTPUT_DIR/%(playlist_index|)s%(playlist_index& - |)s%(title)s.%(ext)s" \
     "$URL" || STATUS=$?
 
 # --------------------------------------------------
