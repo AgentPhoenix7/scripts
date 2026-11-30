@@ -129,6 +129,7 @@ printf "\n${CYAN}${BOLD}⬇ Downloading...${RESET}\n\n"
 
 STATUS=0
 
+# Use a fixed-width playlist index so videos sort in playlist order.
 yt-dlp \
     --newline \
     --print-to-file after_move:filepath "$TMPFILE" \
@@ -142,7 +143,7 @@ yt-dlp \
     --embed-chapters \
     --merge-output-format mkv \
     -f "bv*+ba/b" \
-    -o "$OUTPUT_DIR/%(title)s.%(ext)s" \
+    -o "$OUTPUT_DIR/%(playlist_index&{0:05d} - |)s%(title)s.%(ext)s" \
     "$URL" || STATUS=$?
 
 # --------------------------------------------------
